@@ -291,7 +291,7 @@ valid and invalid cases.
 
   Layer                 Proposed technology                  Decision / version   Status
   --------------------- ------------------------------------ -------------------- ---------
-  Frontend              React / Next.js                                           Pending
+  Frontend              React + Vite                                              In progress
   Backend               Python + FastAPI                                          In progress
   Database              PostgreSQL + Alembic                                      In progress
   Agent orchestration   LangGraph or custom orchestrator                          Pending
@@ -349,12 +349,14 @@ procurement workflows and agent functions remain out of scope.
 ### Backend quick start
 
 -   `docker compose up --build` starts PostgreSQL, applies migrations from
-    the API container, and serves the API at `http://localhost:8000`.
--   Open `http://localhost:8000/docs` for the interactive API reference.
+     the API container, and serves the React frontend at `http://localhost:3000`.
+-   Open `http://localhost:3000/docs` for the interactive API reference.
 -   `GET /api/v1/health` checks database connectivity.
 -   To run the API outside Docker, install `requirements.txt`, set the
     database variables from `.env`, apply `alembic upgrade head`, then run
     `uvicorn app.main:app --reload`.
+-   The React development server can be run with `cd frontend && npm install &&
+     npm run dev`; it proxies API requests to `http://localhost:8000`.
 
 ## 9. Evaluation metrics
 
